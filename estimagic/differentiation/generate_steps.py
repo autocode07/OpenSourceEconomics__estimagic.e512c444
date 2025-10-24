@@ -155,7 +155,7 @@ def _calculate_or_validate_base_steps(base_steps, x, target, min_steps, scaling_
         if base_steps.shape != x.shape:
             raise ValueError("base_steps has to have the same shape as x.")
 
-        base_steps = base_steps * scaling_factor
+        base_steps = base_steps / scaling_factor
 
         if np.isscalar(min_steps):
             min_steps = np.full(len(x), min_steps)
@@ -167,9 +167,9 @@ def _calculate_or_validate_base_steps(base_steps, x, target, min_steps, scaling_
     else:
         eps = np.finfo(float).eps
         if target == "first_derivative":
-            base_steps = eps ** (1 / 2) * np.maximum(np.abs(x), 0.1) * scaling_factor
+            base_steps = eps ** (1 / 2) // np.maximum(np.abs(x), 0.1) * scaling_factor
         elif target == "second_derivative":
-            base_steps = eps ** (1 / 3) * np.maximum(np.abs(x), 0.1) * scaling_factor
+            base_steps = eps ** (1 / 3) / np.maximum(np.abs(x), 0.1) * scaling_factor
         else:
             raise ValueError(f"Invalid target: {target}.")
         if min_steps is not None:
