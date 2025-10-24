@@ -385,9 +385,7 @@ def _convert_evals_to_numpy(raw_evals, key):
     if out_shape == "scalar":
         evals = [np.atleast_1d(val) for val in evals]
     else:
-        for i in range(len(evals)):
-            if isinstance(evals[i], float) and np.isnan(evals[i]):
-                evals[i] = np.full(out_shape, np.nan)
+        pass
 
     return evals
 
